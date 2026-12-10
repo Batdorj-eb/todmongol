@@ -1,12 +1,43 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --cream: #fef8ec;
+  --ink: #1e293b;
+  --muted: #94a3b8;
+  --line: #e2e8f0;
+  --footer: #202942;
+  --primary: #13857b;
+  --primary-dark: #106f66;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #10120f;
+  --surface: #1b1f1a;
+  --cream: #151814;
+  --ink: #f3f1ea;
+  --muted: #b7bbae;
+  --line: #31362e;
+  --footer: #0b0d0b;
+  --primary: #13857b;
+  --primary-dark: #0f6f66;
+}
+
 @theme inline {
-  --color-primary: #13857b;
-  --color-primary-dark: #106f66;
-  --color-ink: #1e293b;
-  --color-muted: #94a3b8;
-  --color-cream: #fef8ec;
-  --color-footer: #202942;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-footer: var(--footer);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
   --color-navy: #161c2d;
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
@@ -17,8 +48,8 @@ html {
 }
 
 body {
-  background: #fff;
-  color: var(--color-ink);
+  background: var(--page);
+  color: var(--ink);
   font-family: var(--font-sans);
 }
 
@@ -37,4 +68,29 @@ h4,
 ::selection {
   background: #13857b;
   color: #fff;
+}
+
+:root[data-theme="dark"] .text-primary {
+  color: #8ed9d0;
+}
+
+:root[data-theme="dark"] .bg-white.text-primary {
+  color: #13857b;
+}
+
+:root[data-theme="dark"] .hover\:text-white:hover {
+  color: #fff;
+}
+
+:root[data-theme="dark"] .bg-red-50 {
+  background-color: rgb(69 10 10 / 0.45);
+}
+
+:root[data-theme="dark"] .text-red-700,
+:root[data-theme="dark"] .text-red-600 {
+  color: #fecaca;
+}
+
+:root[data-theme="dark"] .border-red-200 {
+  border-color: rgb(127 29 29 / 0.7);
 }

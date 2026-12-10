@@ -12,7 +12,7 @@ export default function TestimonialPage() {
       <section className="py-[80px]">
         <Container className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((item) => (
-            <article key={item.name + item.tag} className="rounded-lg bg-white p-6 shadow">
+            <article key={item.name + item.tag} className="rounded-lg bg-surface p-6 shadow ring-1 ring-line">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-lg">{item.tag}</h2>
                 <div className="flex text-amber-400">

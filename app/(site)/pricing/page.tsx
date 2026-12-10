@@ -12,9 +12,9 @@ export default function PricingPage() {
       <section className="py-[100px]">
         <Container className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((plan) => (
-            <article key={plan.name} className={`overflow-hidden rounded-lg shadow ${plan.featured ? "bg-primary text-white" : "bg-white"}`}>
+            <article key={plan.name} className={`overflow-hidden rounded-lg shadow ring-1 ${plan.featured ? "bg-primary text-white ring-primary" : "bg-surface ring-line"}`}>
               <div className="px-6 pt-8 text-center">
-                <div className={`mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full text-2xl ${plan.featured ? "bg-white/15" : "bg-[#13857b0d] text-primary"}`}>✦</div>
+                <div className={`mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full text-2xl ${plan.featured ? "bg-white/15" : "bg-primary/10 text-primary"}`}>✦</div>
                 <h2 className="font-display text-2xl">{plan.name}</h2>
               </div>
               <p className="flex items-end gap-1 px-6 py-6">
@@ -28,7 +28,7 @@ export default function PricingPage() {
                 ))}
               </ul>
               <div className="p-6">
-                <Link href="/signup" className={`block rounded-full py-3 text-center text-sm font-medium uppercase tracking-wide ${plan.featured ? "bg-white text-primary" : "bg-[#13857b0d] text-primary hover:bg-primary hover:text-white"}`}>
+                <Link href="/signup" className={`block rounded-full py-3 text-center text-sm font-medium uppercase tracking-wide ${plan.featured ? "bg-white text-primary" : "bg-primary/10 text-primary hover:bg-primary hover:text-white"}`}>
                   {plan.cta}
                 </Link>
               </div>

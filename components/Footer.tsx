@@ -20,15 +20,6 @@ export default function Footer() {
         <div>
           <Logo tone="white" />
           <p className="mt-4 text-sm leading-7 text-slate-400">{tagline}</p>
-          <ul className="mt-5 flex gap-2">
-            {socials.map((item) => (
-              <li key={item.label}>
-                <a href={item.href} target="_blank" rel="noreferrer" aria-label={item.label} className="grid h-9 w-9 place-items-center rounded-md border border-white/10 text-xs hover:bg-primary hover:text-white">
-                  {item.label.slice(0, 1)}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
         <div>
           <h3 className="font-display text-lg text-white">Байгууллага</h3>
@@ -73,13 +64,6 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex w-full max-w-[1140px] flex-col gap-3 px-4 py-5 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
-          <p>
-            © 2026 Амьсгал. Design &amp; Develop with <span className="text-red-400">♥</span> by{" "}
-            <a href="https://shreethemes.in" className="text-white hover:text-primary" target="_blank" rel="noreferrer">
-              Shreethemes
-            </a>
-            .
-          </p>
           <ul className="flex gap-4">
             <li><Link href="/privacy" className="hover:text-primary">Нууцлал</Link></li>
             <li><Link href="/terms" className="hover:text-primary">Нөхцөл</Link></li>

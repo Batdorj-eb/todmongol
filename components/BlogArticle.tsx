@@ -32,7 +32,7 @@ export function BlogArticle({ id }: { id: string }) {
                   <div>
                     <h4 className="font-semibold">{comment.name}</h4>
                     <p className="text-xs text-muted">{comment.date}</p>
-                    <p className="mt-2 rounded-lg bg-slate-50 p-3 text-sm text-muted italic">{comment.text}</p>
+                    <p className="mt-2 rounded-lg bg-cream p-3 text-sm text-muted italic">{comment.text}</p>
                   </div>
                 </li>
               ))}
@@ -79,7 +79,7 @@ export function BlogSidebar() {
         <h3 className="font-display text-xl">Шошго</h3>
         <div className="mt-4 flex flex-wrap gap-2">
           {tags.map((tag) => (
-            <span key={tag} className="rounded-full bg-slate-100 px-3 py-1 text-xs text-ink/80">{tag}</span>
+            <span key={tag} className="rounded-full bg-cream px-3 py-1 text-xs text-ink/80 ring-1 ring-line">{tag}</span>
           ))}
         </div>
       </div>

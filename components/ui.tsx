@@ -40,7 +40,7 @@ export function PageBanner({ title, crumb }: { title: string; crumb: string }) {
           </nav>
         </Container>
       </div>
-      <svg viewBox="0 0 2880 48" className="absolute -bottom-px left-0 w-full text-white" preserveAspectRatio="none" aria-hidden>
+      <svg viewBox="0 0 2880 48" className="absolute -bottom-px left-0 w-full text-page" preserveAspectRatio="none" aria-hidden>
         <path d="M0 48H1437.5H2880V0H2160C1442.5 52 720 0 720 0H0V48Z" fill="currentColor" />
       </svg>
     </section>
@@ -54,7 +54,7 @@ export const btnOutline =
   "inline-flex items-center justify-center gap-2 rounded-full border border-primary bg-transparent px-6 py-3 text-[13px] font-medium uppercase tracking-wider text-primary transition hover:bg-primary hover:text-white";
 
 export const btnSoft =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-[#13857b0d] bg-[#13857b0d] px-5 py-2.5 text-[13px] font-medium uppercase tracking-wider text-primary transition hover:border-primary hover:bg-primary hover:text-white";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-primary/10 bg-primary/10 px-5 py-2.5 text-[13px] font-medium uppercase tracking-wider text-primary transition hover:border-primary hover:bg-primary hover:text-white";
 
 export const fieldClass =
-  "h-11 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-primary";
+  "h-11 w-full rounded-md border border-line bg-surface px-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-primary";

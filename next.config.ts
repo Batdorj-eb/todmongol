@@ -4,6 +4,15 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "6mb",
+    },
+  },
+  async rewrites() {
+    const api = process.env.API_URL ?? "http://localhost:4000";
+    return [{ source: "/uploads/:path*", destination: `${api}/uploads/:path*` }];
+  },
   turbopack: {
     rules: {
       "*.css": {

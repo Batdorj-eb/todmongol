@@ -22,7 +22,7 @@ export function LegalPage({
           ))}
           <div className="flex gap-3">
             <button type="button" className="rounded-full bg-primary px-5 py-2 text-sm text-white">Зөвшөөрөх</button>
-            <button type="button" className="rounded-full border border-slate-200 px-5 py-2 text-sm">Татгалзах</button>
+            <button type="button" className="rounded-full border border-line px-5 py-2 text-sm">Татгалзах</button>
           </div>
         </Container>
       </section>

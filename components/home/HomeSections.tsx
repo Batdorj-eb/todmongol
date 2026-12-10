@@ -64,7 +64,7 @@ export function Hero() {
     <section id="home" className="bg-cream py-16 md:py-[120px]">
       <Container className="grid items-center gap-10 md:grid-cols-2">
         <div>
-          <span className="inline-block rounded-md bg-[#13857b0d] px-3 py-1 text-sm text-primary">Амьсгалд тавтай морил</span>
+          <span className="inline-block rounded-md bg-primary/10 px-3 py-1 text-sm text-primary">Амьсгалд тавтай морил</span>
           <h1 className="font-display my-4 text-[48px] leading-[72px] font-semibold tracking-wide text-ink max-lg:text-[40px] max-lg:leading-[52px]">
             Йог, бясалгал,
             <br /> эрүүл мэндэд зориулсан
@@ -105,8 +105,8 @@ export function ShapeBody() {
   return (
     <div className="grid items-center gap-10 md:grid-cols-2" ref={rootRef}>
       <div className="relative mr-6 md:mr-10">
-        <img src="/media/3.7c26fb21502c30faef68.jpg" alt="Meditation indoors" className="w-[86%] rounded-lg border-4 border-white shadow-xl" />
-        <img src="/media/2.0c658b01c0dbccab29a3.jpg" alt="Yoga at sunrise" className="absolute top-1/2 right-0 w-[58%] -translate-y-1/2 rounded-lg border-4 border-white shadow-xl" />
+        <img src="/media/3.7c26fb21502c30faef68.jpg" alt="Meditation indoors" className="w-[86%] rounded-lg border-4 border-white shadow-xl dark:border-line" />
+        <img src="/media/2.0c658b01c0dbccab29a3.jpg" alt="Yoga at sunrise" className="absolute top-1/2 right-0 w-[58%] -translate-y-1/2 rounded-lg border-4 border-white shadow-xl dark:border-line" />
         <button type="button" aria-label="Видео тоглуулах" onClick={() => setPlay(true)} className="absolute top-[46%] left-[58%] grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-primary shadow-lg">
           <IconPlay className="ml-1 h-7 w-7" />
         </button>
@@ -160,7 +160,7 @@ export function Asanas() {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
           <article key={item.title} className="text-center">
-            <div className="rounded-2xl bg-[#f4f7fb] px-4 py-6">
+            <div className="rounded-2xl bg-cream px-4 py-6 ring-1 ring-line">
               <img src={item.image} alt={item.title} className="mx-auto h-44 w-auto object-contain" />
             </div>
             <h3 className="mt-4 font-display text-xl">
@@ -175,7 +175,7 @@ export function Asanas() {
       </div>
       <div className="mt-6 flex justify-center gap-2">
         {asanas.map((item, index) => (
-          <button key={item.title} type="button" aria-label={item.title} onClick={() => setStart(index)} className={`h-2.5 w-2.5 rounded-full ${index === start ? "bg-primary" : "bg-slate-200"}`} />
+          <button key={item.title} type="button" aria-label={item.title} onClick={() => setStart(index)} className={`h-2.5 w-2.5 rounded-full ${index === start ? "bg-primary" : "bg-line"}`} />
         ))}
       </div>
     </div>
@@ -198,7 +198,7 @@ export function Testimonials() {
       </video>
       <div className="absolute inset-0 bg-navy/35" />
       <Container className="relative z-10">
-        <article className="max-w-md rounded-lg bg-white p-6 shadow-xl">
+        <article className="max-w-md rounded-lg bg-surface p-6 shadow-xl ring-1 ring-line">
           <div className="flex items-center justify-between">
             <h3 className="font-display text-lg">{item.tag}</h3>
             <div className="flex text-amber-400">
@@ -235,21 +235,21 @@ export function Schedule() {
               key={item.day}
               type="button"
               onClick={() => setDay(index)}
-              className={`rounded-lg px-4 py-4 text-center font-display text-lg shadow ${index === day ? "bg-primary text-white" : "bg-white text-ink"}`}
+              className={`rounded-lg px-4 py-4 text-center font-display text-lg shadow ring-1 ring-line ${index === day ? "bg-primary text-white ring-primary" : "bg-surface text-ink"}`}
             >
               {item.day}
             </button>
           ))}
         </div>
-        <div className="overflow-hidden rounded-lg bg-white shadow">
+        <div className="overflow-hidden rounded-lg bg-surface shadow ring-1 ring-line">
           <table className="w-full text-left">
             <tbody>
               {current.classes.map((item) => (
-                <tr key={item.time + item.title} className="border-b border-slate-100 last:border-0">
+                <tr key={item.time + item.title} className="border-b border-line last:border-0">
                   <td className="w-28 p-4 font-medium">{item.time}</td>
                   <td className="p-4">
                     <div className="flex items-center gap-3">
-                      <img src={item.image} alt="" className="h-12 w-12 rounded-full border object-cover shadow" />
+                      <img src={item.image} alt="" className="h-12 w-12 rounded-full border border-line object-cover shadow" />
                       <div>
                         <h3 className="font-display text-lg">{item.title}</h3>
                         {item.coach ? <p className="text-sm text-muted">- {item.coach}</p> : null}
@@ -282,7 +282,7 @@ export function Coaches({ limit }: { limit?: number }) {
               ))}
             </div>
           </div>
-          <div className="relative z-10 mx-4 -mt-8 rounded-lg bg-white p-4 shadow">
+          <div className="relative z-10 mx-4 -mt-8 rounded-lg bg-surface p-4 shadow ring-1 ring-line">
             <h3 className="font-display text-lg">{coach.name}</h3>
             <p className="text-sm text-muted">{coach.role}</p>
           </div>
@@ -299,7 +299,7 @@ export function FaqList({ openFirst = true }: { openFirst?: boolean }) {
       {faqs.map((item) => {
         const expanded = open === item.id;
         return (
-          <div key={item.id} className="overflow-hidden rounded-lg bg-white shadow">
+          <div key={item.id} className="overflow-hidden rounded-lg bg-surface shadow ring-1 ring-line">
             <button type="button" className="flex w-full items-center justify-between px-5 py-4 text-left font-display text-lg" onClick={() => setOpen(expanded ? 0 : item.id)} aria-expanded={expanded}>
               {item.title}
               <span className="text-primary">{expanded ? "−" : "+"}</span>
@@ -332,7 +332,7 @@ export function BlogCards({ items = posts.slice(0, 3) }: { items?: typeof posts 
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {items.map((post) => (
-        <article key={post.id} className="overflow-hidden rounded-lg bg-white p-4 shadow">
+        <article key={post.id} className="overflow-hidden rounded-lg bg-surface p-4 shadow ring-1 ring-line">
           <div className="relative">
             <Link href={`/blog-detail/${post.id}`} className="block overflow-hidden rounded-lg shadow">
               <img src={post.image} alt="" className="h-52 w-full object-cover transition duration-500 hover:scale-105" />
@@ -364,7 +364,7 @@ export function ContactForm({ title = "Холбоо барих" }: { title?: str
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-lg bg-white p-6 shadow">
+    <form onSubmit={onSubmit} className="rounded-lg bg-surface p-6 shadow ring-1 ring-line">
       <h3 className="font-display text-2xl">{title}</h3>
       <div className="mt-5 grid gap-4 md:grid-cols-2">
         <label className="text-sm font-semibold">
@@ -406,7 +406,7 @@ export function HomePage({ withContact = false }: { withContact?: boolean }) {
         </Container>
       </section>
       <Testimonials />
-      <section id="schedule" className="py-[100px]">
+      {/* <section id="schedule" className="py-[100px]">
         <Container>
           <Schedule />
           <div className="mt-[100px]">
@@ -414,7 +414,7 @@ export function HomePage({ withContact = false }: { withContact?: boolean }) {
             <Coaches limit={4} />
           </div>
         </Container>
-      </section>
+      </section> */}
       <section className="pb-[100px]">
         <Container>
           <FaqBlock />

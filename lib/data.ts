@@ -378,59 +378,55 @@ export const mainNav: NavItem[] = [
   {
     label: "Нүүр",
     href: "/",
-    children: [
-      { label: "Нүүр хуудас", href: "/" },
-      { label: "Нэг хуудас", href: "/onepage" },
-    ],
   },
   { label: "Бидний тухай", href: "/aboutus" },
   { label: "Мэдээлэл", href: "/information" },
-  {
-    label: "Хуудсууд",
-    href: "/pricing",
-    children: [
-      { label: "Үнэ", href: "/pricing" },
-      { label: "Баг", href: "/team" },
-      { label: "Сэтгэгдэл", href: "/testimonial" },
-      { label: "Асуулт", href: "/faqs" },
-      {
-        label: "Мэдээ",
-        href: "/blogs",
-        children: [
-          { label: "Мэдээний жагсаалт", href: "/blogs" },
-          { label: "Хажуу цэстэй", href: "/blog-sidebar" },
-          { label: "Дэлгэрэнгүй", href: "/blog-detail" },
-        ],
-      },
-      {
-        label: "Нэвтрэх",
-        href: "/login",
-        children: [
-          { label: "Нэвтрэх", href: "/login" },
-          { label: "Бүртгүүлэх", href: "/signup" },
-          { label: "Нууц үг сэргээх", href: "/reset-password" },
-          { label: "Дэлгэц түгжих", href: "/lock-screen" },
-        ],
-      },
-      {
-        label: "Туслах",
-        href: "/terms",
-        children: [
-          { label: "Үйлчилгээний нөхцөл", href: "/terms" },
-          { label: "Нууцлал", href: "/privacy" },
-        ],
-      },
-      {
-        label: "Тусгай",
-        href: "/comingsoon",
-        children: [
-          { label: "Тун удахгүй", href: "/comingsoon" },
-          { label: "Засвар", href: "/maintenance" },
-          { label: "404 алдаа", href: "/error" },
-        ],
-      },
-    ],
-  },
+  // {
+  //   label: "Хуудсууд",
+  //   href: "/pricing",
+  //   children: [
+  //     { label: "Үнэ", href: "/pricing" },
+  //     { label: "Баг", href: "/team" },
+  //     { label: "Сэтгэгдэл", href: "/testimonial" },
+  //     { label: "Асуулт", href: "/faqs" },
+  //     {
+  //       label: "Мэдээ",
+  //       href: "/blogs",
+  //       children: [
+  //         { label: "Мэдээний жагсаалт", href: "/blogs" },
+  //         { label: "Хажуу цэстэй", href: "/blog-sidebar" },
+  //         { label: "Дэлгэрэнгүй", href: "/blog-detail" },
+  //       ],
+  //     },
+  //     {
+  //       label: "Нэвтрэх",
+  //       href: "/login",
+  //       children: [
+  //         { label: "Нэвтрэх", href: "/login" },
+  //         { label: "Бүртгүүлэх", href: "/signup" },
+  //         { label: "Нууц үг сэргээх", href: "/reset-password" },
+  //         { label: "Дэлгэц түгжих", href: "/lock-screen" },
+  //       ],
+  //     },
+  //     {
+  //       label: "Туслах",
+  //       href: "/terms",
+  //       children: [
+  //         { label: "Үйлчилгээний нөхцөл", href: "/terms" },
+  //         { label: "Нууцлал", href: "/privacy" },
+  //       ],
+  //     },
+  //     {
+  //       label: "Тусгай",
+  //       href: "/comingsoon",
+  //       children: [
+  //         { label: "Тун удахгүй", href: "/comingsoon" },
+  //         { label: "Засвар", href: "/maintenance" },
+  //         { label: "404 алдаа", href: "/error" },
+  //       ],
+  //     },
+  //   ],
+  // },
   { label: "Холбоо барих", href: "/contactus" },
 ];
 

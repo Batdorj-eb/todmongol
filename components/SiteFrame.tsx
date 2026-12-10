@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollTop from "@/components/ScrollTop";
@@ -5,7 +6,9 @@ import ScrollTop from "@/components/ScrollTop";
 export default function SiteFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <Header />
+      <Suspense fallback={<div className="h-16 border-b border-line bg-surface sm:h-[74px]" />}>
+        <Header />
+      </Suspense>
       <main className="flex-1">{children}</main>
       <Footer />
       <ScrollTop />

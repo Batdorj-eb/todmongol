@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
+import { ThemeWatcher } from "@/components/ThemeToggle";
+import { themeInitScript } from "@/lib/theme-script";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -19,8 +21,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="mn" className={`${montserrat.variable} h-full`}>
-      <body className="flex min-h-full flex-col antialiased">{children}</body>
+    <html lang="mn" className={`${montserrat.variable} h-full`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="flex min-h-full flex-col bg-page text-ink antialiased">
+        <ThemeWatcher />
+        {children}
+      </body>
     </html>
   );
 }

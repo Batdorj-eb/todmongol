@@ -51,7 +51,7 @@ export function ComingSoon() {
           ))}
         </div>
         <form onSubmit={onSubmit} className="mx-auto mt-8 flex max-w-md gap-2">
-          <input required type="email" placeholder="Имэйл" className="h-12 flex-1 rounded-full px-4 text-ink" />
+          <input required type="email" placeholder="Имэйл" className="h-12 flex-1 rounded-full bg-surface px-4 text-ink" />
           <button type="submit" className="rounded-full bg-primary px-5 text-sm font-semibold">Бүртгүүлэх</button>
         </form>
         {done ? <p className="mt-3 text-sm">Нээхэд танд мэдэгдэнэ.</p> : null}
