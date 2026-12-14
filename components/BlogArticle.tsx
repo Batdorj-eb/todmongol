@@ -18,7 +18,7 @@ export function BlogArticle({ id }: { id: string }) {
         <Container className="grid gap-10 lg:grid-cols-[1fr_320px]">
           <article>
             <img src={post.image} alt="" className="w-full rounded-lg shadow" />
-            <p className="mt-6 text-sm text-muted">{post.date} · 5 минут · Амьсгал</p>
+            <p className="mt-6 text-sm text-muted">{post.date} · 5 минут · Тодмонгол</p>
             <h2 className="font-display mt-2 text-3xl">{post.title}</h2>
             <div className="mt-5 space-y-4 text-muted leading-8">
               <p>{post.desc}</p>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, ReactNode, useEffect, useRef, useState } from "react";
 import { IconArrow, IconCheck, IconCoffee, IconPlay, IconStar, IconUserCheck } from "@/components/Icons";
 import { Container, SectionTitle, btnOutline, btnSoft, fieldClass } from "@/components/ui";
 import {
@@ -64,7 +64,7 @@ export function Hero() {
     <section id="home" className="bg-cream py-16 md:py-[120px]">
       <Container className="grid items-center gap-10 md:grid-cols-2">
         <div>
-          <span className="inline-block rounded-md bg-primary/10 px-3 py-1 text-sm text-primary">Амьсгалд тавтай морил</span>
+          <span className="inline-block rounded-md bg-primary/10 px-3 py-1 text-sm text-primary">Тодмонголд тавтай морил</span>
           <h1 className="font-display my-4 text-[48px] leading-[72px] font-semibold tracking-wide text-ink max-lg:text-[40px] max-lg:leading-[52px]">
             Йог, бясалгал,
             <br /> эрүүл мэндэд зориулсан
@@ -392,7 +392,7 @@ export function ContactForm({ title = "Холбоо барих" }: { title?: str
   );
 }
 
-export function HomePage({ withContact = false }: { withContact?: boolean }) {
+export function HomePage({ withContact = false, news }: { withContact?: boolean; news?: ReactNode }) {
   return (
     <>
       <Hero />
@@ -420,14 +420,14 @@ export function HomePage({ withContact = false }: { withContact?: boolean }) {
           <FaqBlock />
           <div className="mt-[100px]">
             <SectionTitle title="Мэдээ" />
-            <BlogCards />
+            {news ?? <BlogCards />}
           </div>
         </Container>
       </section>
       {withContact ? (
         <section className="bg-cream py-[100px]">
           <Container className="grid items-center gap-10 lg:grid-cols-2">
-            <img src="/media/contact.f2ecbb24a7dd6ac319a8.png" alt="Амьсгал студи" className="w-full" />
+            <img src="/media/contact.f2ecbb24a7dd6ac319a8.png" alt="Тодмонгол студи" className="w-full" />
             <ContactForm />
           </Container>
         </section>

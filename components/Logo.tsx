@@ -11,7 +11,7 @@ export function Logo({ tone = "brand", className = "" }: { tone?: "brand" | "whi
         <ellipse cx="16" cy="17" rx="2.5" ry="5.6" transform="rotate(50 16 20)" />
         <path d="M9.5 24.2c2.1 1.8 4.2 2.6 6.5 2.6s4.4-.8 6.5-2.6c-2.1.9-4.2 1.4-6.5 1.4s-4.4-.5-6.5-1.4z" />
       </svg>
-      <span className="font-display text-[18px] leading-none font-semibold tracking-wide sm:text-[22px]">Амьсгал</span>
+      <span className="font-display text-[18px] leading-none font-semibold tracking-wide sm:text-[22px]">Тодмонгол</span>
     </span>
   );
 }
