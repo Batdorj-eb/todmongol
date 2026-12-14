@@ -86,8 +86,8 @@ export function ArticleForm({ article, categories }: { article?: Article; catego
           <Field label="Эх сурвалж" name="source" error={state.fields?.source} hint="Заавал биш.">
             <input id="source" name="source" value={values.source} onChange={setValue("source")} className={inputClass} />
           </Field>
-          <Field label="Эх сурвалжийн холбоос" name="sourceUrl" error={state.fields?.sourceUrl} hint="Заавал биш. Бөглөвөл https:// гэж эхэлнэ.">
-            <input id="sourceUrl" name="sourceUrl" type="url" inputMode="url" value={values.sourceUrl} onChange={setValue("sourceUrl")} placeholder="https://" className={inputClass} />
+          <Field label="Эх сурвалжийн холбоос" name="sourceUrl" error={state.fields?.sourceUrl} hint="Заавал биш.">
+            <input id="sourceUrl" name="sourceUrl" type="text" value={values.sourceUrl} onChange={setValue("sourceUrl")} className={inputClass} />
           </Field>
         </div>
         <Field label="Товч" name="desc" error={state.fields?.desc} hint="Жагсаалтад харагдах богино тайлбар.">

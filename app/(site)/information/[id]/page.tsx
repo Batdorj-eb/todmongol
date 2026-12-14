@@ -46,7 +46,7 @@ function ArticleShell({
                   <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>
                 ))}
               </div>
-              {article.sourceUrl ? (
+              {article.sourceUrl.startsWith("http://") || article.sourceUrl.startsWith("https://") ? (
                 <p className="mt-8 text-sm">
                   <a href={article.sourceUrl} target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline break-all">
                     {article.source ? `Эх сурвалж: ${article.source}` : "Эх сурвалж"}
