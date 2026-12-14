@@ -37,7 +37,8 @@ function ArticleShell({
             <article>
               <img src={article.image} alt="" className="w-full rounded-lg shadow" />
               <p className="mt-6 text-sm text-muted">
-                {article.date} · {article.tag} · {article.source}
+                {article.date} · {article.tag}
+                {article.source ? ` · ${article.source}` : ""}
               </p>
               <h2 className="font-display mt-2 text-3xl">{article.title}</h2>
               <div className="mt-5 space-y-4 leading-8 text-muted">
@@ -45,11 +46,13 @@ function ArticleShell({
                   <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>
                 ))}
               </div>
-              <p className="mt-8 text-sm">
-                <a href={article.sourceUrl} target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline">
-                  Эх сурвалж: {article.source}
-                </a>
-              </p>
+              {article.sourceUrl ? (
+                <p className="mt-8 text-sm">
+                  <a href={article.sourceUrl} target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline break-all">
+                    {article.source ? `Эх сурвалж: ${article.source}` : "Эх сурвалж"}
+                  </a>
+                </p>
+              ) : null}
               <CommentSection articleId={article.id} comments={comments} />
               <Link href="/information" className="mt-6 inline-block text-sm font-medium hover:text-primary">
                 ← Бүх мэдээлэл

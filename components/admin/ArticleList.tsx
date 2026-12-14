@@ -75,7 +75,8 @@ export async function ArticleList({ searchParams }: { searchParams: Promise<{ pa
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0">
                     <p className="text-xs text-muted">
-                      {article.date} · {article.tag} · {article.source}
+                      {article.date} · {article.tag}
+                      {article.source ? ` · ${article.source}` : ""}
                     </p>
                     <h2 className="font-display mt-1 text-lg leading-snug">{article.title}</h2>
                   </div>

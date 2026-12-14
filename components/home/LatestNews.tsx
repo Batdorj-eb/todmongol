@@ -20,7 +20,8 @@ export async function LatestNews() {
             </div>
             <div className="pt-6">
               <p className="text-xs text-muted">
-                {article.date} · {article.source}
+                {article.date}
+                {article.source ? ` · ${article.source}` : ""}
               </p>
               <h3 className="font-display mt-2 text-xl leading-snug">
                 <Link href={`/information/${article.id}`} className="hover:text-primary">

@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useActionState, useEffect, useState, type ChangeEvent } from "react";
 import { createArticleAction, updateArticleAction, type ArticleFormState } from "@/app/admin/actions";
-import { fieldClass } from "@/components/ui";
 import type { Article, Category } from "@/lib/articles";
+
+const inputClass =
+  "h-11 w-full min-w-0 rounded-md border border-line bg-surface px-3 text-base text-ink outline-none transition placeholder:text-muted focus:border-primary sm:text-sm";
 
 function dateValue(value?: string) {
   if (!value) return "";
@@ -58,19 +60,19 @@ export function ArticleForm({ article, categories }: { article?: Article; catego
   }
 
   return (
-    <form action={formAction} className="max-w-3xl rounded-lg bg-surface p-5 shadow ring-1 ring-line sm:p-6">
+    <form action={formAction} className="max-w-3xl rounded-lg bg-surface p-4 shadow ring-1 ring-line sm:p-6">
       {article ? <input type="hidden" name="id" value={article.id} /> : null}
       <input type="hidden" name="image" value={values.image} />
       <div className="grid gap-4">
         <Field label="Гарчиг" name="title" error={state.fields?.title}>
-          <input id="title" name="title" required value={values.title} onChange={setValue("title")} className={fieldClass} />
+          <input id="title" name="title" required value={values.title} onChange={setValue("title")} className={inputClass} />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Огноо" name="date" error={state.fields?.date}>
-            <input id="date" name="date" type="date" required value={values.date} onChange={setValue("date")} className={fieldClass} />
+            <input id="date" name="date" type="date" required value={values.date} onChange={setValue("date")} className={inputClass} />
           </Field>
           <Field label="Ангилал" name="tag" error={state.fields?.tag}>
-            <select id="tag" name="tag" required value={values.tag} onChange={setValue("tag")} className={fieldClass}>
+            <select id="tag" name="tag" required value={values.tag} onChange={setValue("tag")} className={inputClass}>
               <option value="">Ангилал сонгох</option>
               {categories.map((category) => (
                 <option key={category.id} value={category.name}>
@@ -81,18 +83,18 @@ export function ArticleForm({ article, categories }: { article?: Article; catego
           </Field>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Эх сурвалж" name="source" error={state.fields?.source}>
-            <input id="source" name="source" required value={values.source} onChange={setValue("source")} className={fieldClass} />
+          <Field label="Эх сурвалж" name="source" error={state.fields?.source} hint="Заавал биш.">
+            <input id="source" name="source" value={values.source} onChange={setValue("source")} className={inputClass} />
           </Field>
-          <Field label="Эх сурвалжийн холбоос" name="sourceUrl" error={state.fields?.sourceUrl}>
-            <input id="sourceUrl" name="sourceUrl" type="url" required value={values.sourceUrl} onChange={setValue("sourceUrl")} placeholder="https://" className={fieldClass} />
+          <Field label="Эх сурвалжийн холбоос" name="sourceUrl" error={state.fields?.sourceUrl} hint="Заавал биш. Бөглөвөл https:// гэж эхэлнэ.">
+            <input id="sourceUrl" name="sourceUrl" type="url" inputMode="url" value={values.sourceUrl} onChange={setValue("sourceUrl")} placeholder="https://" className={inputClass} />
           </Field>
         </div>
         <Field label="Товч" name="desc" error={state.fields?.desc} hint="Жагсаалтад харагдах богино тайлбар.">
-          <textarea id="desc" name="desc" required rows={3} value={values.desc} onChange={setValue("desc")} className={`${fieldClass} h-auto py-2`} />
+          <textarea id="desc" name="desc" required rows={3} value={values.desc} onChange={setValue("desc")} className={`${inputClass} h-auto py-2`} />
         </Field>
         <Field label="Мэдээний агуулга" name="body" error={state.fields?.body} hint="Мэдээний үндсэн текст. Догол мөр бүрийг хоосон мөрөөр тусгаарлана.">
-          <textarea id="body" name="body" required rows={12} value={values.body} onChange={setValue("body")} className={`${fieldClass} h-auto py-2`} />
+          <textarea id="body" name="body" required rows={8} value={values.body} onChange={setValue("body")} className={`${inputClass} h-auto py-2 sm:min-h-64`} />
         </Field>
         <Field label="Зураг" name="imageFile" error={state.fields?.image} hint="JPG, PNG, WEBP эсвэл GIF. 5 МБ хүртэл.">
           <input
@@ -104,19 +106,19 @@ export function ArticleForm({ article, categories }: { article?: Article; catego
             onChange={onImage}
             className="sr-only"
           />
-          <span className="inline-flex items-center gap-3">
-            <span className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">Зураг сонгох</span>
-            <span className="text-sm font-normal text-muted">{fileName || "Файл сонгоогүй"}</span>
+          <span className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 text-sm font-semibold text-white">Зураг сонгох</span>
+            <span className="min-w-0 text-sm font-normal break-all text-muted">{fileName || "Файл сонгоогүй"}</span>
           </span>
           {preview ? <img src={preview} alt="" className="mt-3 h-40 w-full rounded-md object-cover" /> : null}
         </Field>
       </div>
       {state.error ? <p className="mt-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{state.error}</p> : null}
-      <div className="mt-5 flex flex-wrap gap-3">
-        <button type="submit" disabled={pending} className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark disabled:opacity-60">
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <button type="submit" disabled={pending} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark disabled:opacity-60">
           {pending ? "Хадгалж байна…" : article ? "Хадгалах" : "Нийтлэх"}
         </button>
-        <Link href="/admin/articles" className="rounded-full px-5 py-2.5 text-sm font-medium text-muted hover:text-primary">
+        <Link href="/admin/articles" className="inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium text-muted hover:text-primary">
           Буцах
         </Link>
       </div>
