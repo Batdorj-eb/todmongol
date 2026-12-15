@@ -8,6 +8,7 @@ export type Article = {
   desc: string;
   body: string[];
   image: string;
+  video: string;
 };
 
 export type ArticleInput = Omit<Article, "id">;
@@ -96,24 +97,32 @@ export function createComment(articleId: number, input: CommentInput) {
   });
 }
 
-export function createArticle(input: ArticleInput) {
-  return request<{ data: Article }>("/api/articles", { method: "POST", body: JSON.stringify(input) });
+function bearer(token: string, init?: RequestInit): RequestInit {
+  return { ...init, headers: { Authorization: `Bearer ${token}`, ...(init?.headers as Record<string, string> | undefined) } };
 }
 
-export function updateArticle(id: number, input: ArticleInput) {
-  return request<{ data: Article }>(`/api/articles/${id}`, { method: "PUT", body: JSON.stringify(input) });
+export function adminRequest<T>(path: string, token: string, init?: RequestInit) {
+  return request<T>(path, bearer(token, init));
 }
 
-export function removeArticle(id: number) {
-  return request<void>(`/api/articles/${id}`, { method: "DELETE" });
+export function createArticle(input: ArticleInput, token: string) {
+  return request<{ data: Article }>("/api/articles", bearer(token, { method: "POST", body: JSON.stringify(input) }));
 }
 
-export async function uploadArticleImage(file: File) {
+export function updateArticle(id: number, input: ArticleInput, token: string) {
+  return request<{ data: Article }>(`/api/articles/${id}`, bearer(token, { method: "PUT", body: JSON.stringify(input) }));
+}
+
+export function removeArticle(id: number, token: string) {
+  return request<void>(`/api/articles/${id}`, bearer(token, { method: "DELETE" }));
+}
+
+export async function uploadArticleImage(file: File, token: string) {
   const body = new FormData();
   body.set("file", file, file.name);
   let response: Response;
   try {
-    response = await fetch(`${apiUrl}/api/uploads`, { method: "POST", body });
+    response = await fetch(`${apiUrl}/api/uploads`, { method: "POST", body, headers: { Authorization: `Bearer ${token}` } });
   } catch {
     throw new ApiError("API сервертэй холбогдож чадсангүй", 0);
   }
@@ -123,4 +132,20 @@ export async function uploadArticleImage(file: File) {
   const imagePath = payload?.data?.path;
   if (!imagePath || !imagePath.startsWith("/uploads/")) throw new ApiError("Зургийн хариу буруу байна", 500);
   return imagePath;
+}
+
+export async function uploadArticleVideo(file: File, token: string) {
+  const body = new FormData();
+  body.set("video", file, file.name);
+  let response: Response;
+  try {
+    response = await fetch(`${apiUrl}/api/uploads/video`, { method: "POST", body, headers: { Authorization: `Bearer ${token}` } });
+  } catch {
+    throw new ApiError("API сервертэй холбогдож чадсангүй", 0);
+  }
+  const payload = (await response.json().catch(() => null)) as { error?: string; data?: { path?: string } } | null;
+  if (!response.ok) throw new ApiError(payload?.error ?? "Видео хуулж чадсангүй", response.status, [{ path: "video", message: payload?.error ?? "Видео хуулж чадсангүй" }]);
+  const videoPath = payload?.data?.path;
+  if (!videoPath || !videoPath.startsWith("/uploads/")) throw new ApiError("Видеоны хариу буруу байна", 500);
+  return videoPath;
 }

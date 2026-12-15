@@ -35,7 +35,8 @@ function ArticleShell({
         <Container className="grid gap-10 lg:grid-cols-[1fr_320px]">
           {article ? (
             <article>
-              <img src={article.image} alt="" className="w-full rounded-lg shadow" />
+              <img src={article.image} alt="" className="aspect-[16/9] w-full rounded-lg object-cover shadow" />
+              {article.video ? <video src={article.video} controls playsInline className="mt-4 w-full rounded-lg bg-black" /> : null}
               <p className="mt-6 text-sm text-muted">
                 {article.date} · {article.tag}
                 {article.source ? ` · ${article.source}` : ""}

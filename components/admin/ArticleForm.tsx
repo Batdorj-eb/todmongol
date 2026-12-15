@@ -26,15 +26,23 @@ export function ArticleForm({ article, categories }: { article?: Article; catego
     desc: article?.desc ?? "",
     body: article?.body.join("\n\n") ?? "",
     image: article?.image ?? "",
+    video: article?.video ?? "",
   });
   const [preview, setPreview] = useState(article?.image ?? "");
   const [fileName, setFileName] = useState("");
+  const [videoName, setVideoName] = useState("");
+  const [videoPreview, setVideoPreview] = useState(article?.video ?? "");
 
   useEffect(() => {
-    if (!state.image) return;
-    setValues((current) => ({ ...current, image: state.image ?? current.image }));
-    setPreview(state.image);
-  }, [state.image]);
+    if (state.image) {
+      setValues((current) => ({ ...current, image: state.image ?? current.image }));
+      setPreview(state.image);
+    }
+    if (state.video) {
+      setValues((current) => ({ ...current, video: state.video ?? current.video }));
+      setVideoPreview(state.video);
+    }
+  }, [state.image, state.video]);
 
   useEffect(() => {
     return () => {
@@ -42,11 +50,27 @@ export function ArticleForm({ article, categories }: { article?: Article; catego
     };
   }, [preview]);
 
+  useEffect(() => {
+    return () => {
+      if (videoPreview.startsWith("blob:")) URL.revokeObjectURL(videoPreview);
+    };
+  }, [videoPreview]);
+
   function setValue(name: keyof typeof values) {
     return (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       const next = event.target.value;
       setValues((current) => ({ ...current, [name]: next }));
     };
+  }
+
+  function onVideo(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setVideoName(file.name);
+    setVideoPreview((current) => {
+      if (current.startsWith("blob:")) URL.revokeObjectURL(current);
+      return URL.createObjectURL(file);
+    });
   }
 
   function onImage(event: ChangeEvent<HTMLInputElement>) {
@@ -63,6 +87,7 @@ export function ArticleForm({ article, categories }: { article?: Article; catego
     <form action={formAction} className="max-w-3xl rounded-lg bg-surface p-4 shadow ring-1 ring-line sm:p-6">
       {article ? <input type="hidden" name="id" value={article.id} /> : null}
       <input type="hidden" name="image" value={values.image} />
+      <input type="hidden" name="video" value={values.video} />
       <div className="grid gap-4">
         <Field label="Гарчиг" name="title" error={state.fields?.title}>
           <input id="title" name="title" required value={values.title} onChange={setValue("title")} className={inputClass} />
@@ -112,11 +137,32 @@ export function ArticleForm({ article, categories }: { article?: Article; catego
           </span>
           {preview ? <img src={preview} alt="" className="mt-3 h-40 w-full rounded-md object-cover" /> : null}
         </Field>
+        <Field label="Видео" name="videoFile" error={state.fields?.video} hint="Заавал биш. MP4, WEBM, MOV. 80 МБ хүртэл. 8 МБ-аас том бол сервер шахаж хадгална.">
+          <input id="videoFile" name="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" onChange={onVideo} className="sr-only" />
+          <span className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 text-sm font-semibold text-white">Видео сонгох</span>
+            <span className="min-w-0 text-sm font-normal break-all text-muted">{videoName || (values.video ? "Видео хадгалсан" : "Файл сонгоогүй")}</span>
+            {values.video ? (
+              <button
+                type="button"
+                className="text-sm font-normal text-red-600 hover:underline"
+                onClick={() => {
+                  setValues((current) => ({ ...current, video: "" }));
+                  setVideoName("");
+                  setVideoPreview("");
+                }}
+              >
+                Хасах
+              </button>
+            ) : null}
+          </span>
+          {videoPreview ? <video src={videoPreview} controls className="mt-3 w-full rounded-md bg-black" /> : null}
+        </Field>
       </div>
       {state.error ? <p className="mt-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{state.error}</p> : null}
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <button type="submit" disabled={pending} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark disabled:opacity-60">
-          {pending ? "Хадгалж байна…" : article ? "Хадгалах" : "Нийтлэх"}
+          {pending ? (videoName ? "Видеог шахаж байна…" : "Хадгалж байна…") : article ? "Хадгалах" : "Нийтлэх"}
         </button>
         <Link href="/admin/articles" className="inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium text-muted hover:text-primary">
           Буцах

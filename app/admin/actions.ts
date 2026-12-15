@@ -1,12 +1,14 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { ApiError, createArticle, removeArticle, updateArticle, uploadArticleImage, type ArticleInput } from "@/lib/articles";
+import { ApiError, createArticle, removeArticle, updateArticle, uploadArticleImage, uploadArticleVideo, type ArticleInput } from "@/lib/articles";
+import { readAdminToken } from "@/lib/session";
 
 export type ArticleFormState = {
   error?: string;
   fields?: Record<string, string>;
   image?: string;
+  video?: string;
 };
 
 function readArticle(formData: FormData): ArticleInput {
@@ -24,12 +26,19 @@ function readArticle(formData: FormData): ArticleInput {
     desc: String(formData.get("desc") ?? ""),
     body,
     image: String(formData.get("image") ?? ""),
+    video: String(formData.get("video") ?? ""),
   };
 }
 
-async function readImage(formData: FormData) {
+async function readVideo(formData: FormData, token: string) {
+  const file = formData.get("videoFile");
+  if (file instanceof File && file.size > 0) return uploadArticleVideo(file, token);
+  return String(formData.get("video") ?? "").trim();
+}
+
+async function readImage(formData: FormData, token: string) {
   const file = formData.get("imageFile");
-  if (file instanceof File && file.size > 0) return uploadArticleImage(file);
+  if (file instanceof File && file.size > 0) return uploadArticleImage(file, token);
   const existing = String(formData.get("image") ?? "").trim();
   if (!existing) throw new ApiError("Зураг оруулна уу", 400, [{ path: "image", message: "Зураг оруулна уу" }]);
   return existing;
@@ -47,16 +56,22 @@ function failure(error: unknown): ArticleFormState {
   return { error: "Хадгалж чадсангүй" };
 }
 
-async function save(formData: FormData, write: (input: ArticleInput) => Promise<unknown>): Promise<ArticleFormState> {
+async function save(formData: FormData, write: (input: ArticleInput, token: string) => Promise<unknown>): Promise<ArticleFormState> {
+  const token = await readAdminToken();
+  if (!token) redirect("/admin/login");
   let image = "";
+  let video = "";
   try {
-    image = await readImage(formData);
+    image = await readImage(formData, token);
+    video = await readVideo(formData, token);
     const input = readArticle(formData);
     input.image = image;
-    await write(input);
+    input.video = video;
+    await write(input, token);
   } catch (error) {
     const result = failure(error);
     if (image.startsWith("/uploads/")) result.image = image;
+    if (video.startsWith("/uploads/")) result.video = video;
     return result;
   }
   redirect("/admin/articles");
@@ -69,12 +84,14 @@ export async function createArticleAction(_state: ArticleFormState, formData: Fo
 export async function updateArticleAction(_state: ArticleFormState, formData: FormData): Promise<ArticleFormState> {
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) return { error: "Дугаар буруу байна" };
-  return save(formData, (input) => updateArticle(id, input));
+  return save(formData, (input, token) => updateArticle(id, input, token));
 }
 
 export async function deleteArticleAction(formData: FormData) {
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) return;
-  await removeArticle(id);
+  const token = await readAdminToken();
+  if (!token) redirect("/admin/login");
+  await removeArticle(id, token);
   redirect("/admin/articles");
 }
