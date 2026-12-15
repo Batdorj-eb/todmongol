@@ -137,7 +137,7 @@ export function ArticleForm({ article, categories }: { article?: Article; catego
           </span>
           {preview ? <img src={preview} alt="" className="mt-3 h-40 w-full rounded-md object-cover" /> : null}
         </Field>
-        <Field label="Видео" name="videoFile" error={state.fields?.video} hint="Заавал биш. MP4, WEBM, MOV. 80 МБ хүртэл. 8 МБ-аас том бол сервер шахаж хадгална.">
+        <Field label="Видео" name="videoFile" error={state.fields?.video}>
           <input id="videoFile" name="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" onChange={onVideo} className="sr-only" />
           <span className="flex flex-wrap items-center gap-3">
             <span className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 text-sm font-semibold text-white">Видео сонгох</span>
