@@ -16,6 +16,14 @@ export type ArticleInput = Omit<Article, "id">;
 export type Category = {
   id: number;
   name: string;
+  parentId: number | null;
+  sortOrder: number;
+};
+
+export type CategoryInput = {
+  name: string;
+  parentId: number | null;
+  sortOrder?: number;
 };
 
 export type Comment = {
@@ -46,7 +54,7 @@ export class ApiError extends Error {
 
 const apiUrl = process.env.API_URL ?? "http://localhost:4000";
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${apiUrl}${path}`, {
@@ -71,7 +79,23 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export function listCategories() {
-  return request<{ data: Category[] }>("/api/categories");
+  return request<{ data: Category[] }>("/api/categories", { cache: "no-store" });
+}
+
+export function getCategory(id: number) {
+  return request<{ data: Category }>(`/api/categories/${id}`, { cache: "no-store" });
+}
+
+export function createCategory(input: CategoryInput, token: string) {
+  return request<{ data: Category }>("/api/categories", bearer(token, { method: "POST", body: JSON.stringify(input) }));
+}
+
+export function updateCategory(id: number, input: CategoryInput, token: string) {
+  return request<{ data: Category }>(`/api/categories/${id}`, bearer(token, { method: "PUT", body: JSON.stringify(input) }));
+}
+
+export function removeCategory(id: number, token: string) {
+  return request<void>(`/api/categories/${id}`, bearer(token, { method: "DELETE" }));
 }
 
 export function listArticles(query: { limit?: number; offset?: number } = {}) {

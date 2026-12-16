@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useState, type ChangeEvent } from "react";
 import { createArticleAction, updateArticleAction, type ArticleFormState } from "@/app/admin/actions";
 import type { Article, Category } from "@/lib/articles";
+import { flattenTree } from "@/lib/tree";
 
 const inputClass =
   "h-11 w-full min-w-0 rounded-md border border-line bg-surface px-3 text-base text-ink outline-none transition placeholder:text-muted focus:border-primary sm:text-sm";
@@ -99,9 +100,9 @@ export function ArticleForm({ article, categories }: { article?: Article; catego
           <Field label="Ангилал" name="tag" error={state.fields?.tag}>
             <select id="tag" name="tag" required value={values.tag} onChange={setValue("tag")} className={inputClass}>
               <option value="">Ангилал сонгох</option>
-              {categories.map((category) => (
-                <option key={category.id} value={category.name}>
-                  {category.name}
+              {flattenTree(categories).map(({ item, depth }) => (
+                <option key={item.id} value={item.name}>
+                  {`${"\u00A0\u00A0".repeat(depth)}${item.name}`}
                 </option>
               ))}
             </select>

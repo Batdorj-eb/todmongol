@@ -7,7 +7,7 @@ import { IconClose, IconSearch, IconSettings } from "@/components/Icons";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { btnPrimary, fieldClass } from "@/components/ui";
-import { infoArticles, mainNav, posts, type NavItem } from "@/lib/data";
+import { infoArticles, posts, type NavItem } from "@/lib/data";
 
 function isActive(pathname: string, item: NavItem): boolean {
   if (item.href === "/" && pathname === "/") return true;
@@ -15,60 +15,111 @@ function isActive(pathname: string, item: NavItem): boolean {
   return item.children?.some((child) => isActive(pathname, child)) ?? false;
 }
 
+function flatNav(items: NavItem[]): NavItem[] {
+  return items.flatMap((item) => [item, ...flatNav(item.children ?? [])]);
+}
+
+function NavAnchor({ href, className, onClick, children }: { href: string; className: string; onClick?: () => void; children: React.ReactNode }) {
+  if (/^https?:\/\//.test(href)) {
+    return (
+      <a href={href} className={className} onClick={onClick} target="_blank" rel="noreferrer">
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className} onClick={onClick}>
+      {children}
+    </Link>
+  );
+}
+
+function Submenu({ items }: { items: NavItem[] }) {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <ul className="rounded-md bg-surface py-2 shadow-xl ring-1 ring-line" onMouseLeave={() => setOpen(null)}>
+      {items.map((item, index) => (
+        <li key={`${item.href}-${item.label}-${index}`} className="relative" onMouseEnter={() => setOpen(index)}>
+          <NavAnchor href={item.href} className="flex items-center justify-between px-4 py-2 text-sm text-ink/80 hover:bg-cream hover:text-primary">
+            {item.label}
+            {item.children?.length ? <span>›</span> : null}
+          </NavAnchor>
+          {item.children?.length && open === index ? (
+            <div className="absolute top-0 left-full z-40 min-w-[210px]">
+              <Submenu items={item.children} />
+            </div>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function DesktopItem({ item, pathname }: { item: NavItem; pathname: string }) {
   const active = isActive(pathname, item);
-  if (!item.children) {
+  const className = `text-[13px] font-medium uppercase tracking-[1px] ${active ? "text-primary" : "text-ink hover:text-primary"}`;
+  if (!item.children?.length) {
     return (
-      <Link href={item.href} className={`text-[13px] font-medium uppercase tracking-[1px] ${active ? "text-primary" : "text-ink hover:text-primary"}`}>
+      <NavAnchor href={item.href} className={className}>
         {item.label}
-      </Link>
+      </NavAnchor>
     );
   }
 
   return (
     <div className="group relative">
-      <Link href={item.href} className={`inline-flex items-center gap-1 text-[13px] font-medium uppercase tracking-[1px] ${active ? "text-primary" : "text-ink hover:text-primary"}`}>
+      <NavAnchor href={item.href} className={`inline-flex items-center gap-1 ${className}`}>
         {item.label}
         <span className="text-[10px]">▾</span>
-      </Link>
+      </NavAnchor>
       <div className="invisible absolute top-full left-0 z-40 min-w-[230px] pt-4 opacity-0 transition group-hover:visible group-hover:opacity-100">
-        <ul className="rounded-md bg-surface py-2 shadow-xl ring-1 ring-line">
-          {item.children.map((child) => (
-            <li key={child.label} className="group/sub relative">
-              <Link href={child.href} className="flex items-center justify-between px-4 py-2 text-sm text-ink/80 hover:bg-cream hover:text-primary">
-                {child.label}
-                {child.children ? <span>›</span> : null}
-              </Link>
-              {child.children ? (
-                <ul className="invisible absolute top-0 left-full z-40 min-w-[210px] rounded-md bg-surface py-2 opacity-0 shadow-xl ring-1 ring-line group-hover/sub:visible group-hover/sub:opacity-100">
-                  {child.children.map((nested) => (
-                    <li key={nested.label}>
-                      <Link href={nested.href} className="block px-4 py-2 text-sm text-ink/80 hover:bg-cream hover:text-primary">
-                        {nested.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+        <Submenu items={item.children} />
       </div>
     </div>
   );
 }
 
-export default function Header() {
+function MobileNav({ items, onNavigate, nested = false }: { items: NavItem[]; onNavigate: () => void; nested?: boolean }) {
+  const [expanded, setExpanded] = useState<number | null>(null);
+  return (
+    <>
+      {items.map((item, index) => (
+        <div key={`${item.href}-${item.label}-${index}`} className={nested ? "py-1" : "border-b border-line py-2"}>
+          <div className="flex items-center justify-between">
+            <NavAnchor
+              href={item.href}
+              onClick={onNavigate}
+              className={nested ? "block py-1 text-sm text-ink/80" : "text-sm font-medium uppercase tracking-wide"}
+            >
+              {item.label}
+            </NavAnchor>
+            {item.children?.length ? (
+              <button type="button" aria-label={`${item.label} нээх`} className="px-2 text-muted" onClick={() => setExpanded((value) => (value === index ? null : index))}>
+                {expanded === index ? "−" : "+"}
+              </button>
+            ) : null}
+          </div>
+          {item.children?.length && expanded === index ? (
+            <div className="mt-2 pl-3">
+              <MobileNav items={item.children} onNavigate={onNavigate} nested />
+            </div>
+          ) : null}
+        </div>
+      ))}
+    </>
+  );
+}
+
+export default function Header({ nav }: { nav: NavItem[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [query, setQuery] = useState("");
-  const [expanded, setExpanded] = useState<string | null>(null);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const pages = mainNav.flatMap((item) => [item, ...(item.children ?? []).flatMap((child) => [child, ...(child.children ?? [])])]);
+    const pages = flatNav(nav);
     const pageHits = pages
       .filter((item) => !q || item.label.toLowerCase().includes(q))
       .slice(0, 6)
@@ -82,7 +133,7 @@ export default function Header() {
       .slice(0, 4)
       .map((article) => ({ label: article.title, href: `/information/${article.id}` }));
     return [...pageHits, ...infoHits, ...postHits].slice(0, 8);
-  }, [query]);
+  }, [nav, query]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-surface">
@@ -92,8 +143,8 @@ export default function Header() {
         </Link>
 
         <nav className="ml-auto hidden items-center gap-7 xl:flex">
-          {mainNav.map((item) => (
-            <DesktopItem key={item.label} item={item} pathname={pathname} />
+          {nav.map((item, index) => (
+            <DesktopItem key={`${item.href}-${item.label}-${index}`} item={item} pathname={pathname} />
           ))}
         </nav>
 
@@ -121,36 +172,7 @@ export default function Header() {
       {open ? (
         <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-surface xl:hidden sm:max-h-[calc(100dvh-74px)]">
           <div className="mx-auto max-w-[1140px] px-4 py-3">
-            {mainNav.map((item) => (
-              <div key={item.label} className="border-b border-line py-2">
-                <div className="flex items-center justify-between">
-                  <Link href={item.href} onClick={() => setOpen(false)} className="text-sm font-medium uppercase tracking-wide">
-                    {item.label}
-                  </Link>
-                  {item.children ? (
-                    <button type="button" aria-label={`Toggle ${item.label}`} className="px-2 text-muted" onClick={() => setExpanded((value) => (value === item.label ? null : item.label))}>
-                      {expanded === item.label ? "−" : "+"}
-                    </button>
-                  ) : null}
-                </div>
-                {item.children && expanded === item.label ? (
-                  <div className="mt-2 space-y-2 pl-3">
-                    {item.children.map((child) => (
-                      <div key={child.label}>
-                        <Link href={child.href} onClick={() => setOpen(false)} className="block py-1 text-sm text-ink/80">
-                          {child.label}
-                        </Link>
-                        {child.children?.map((nested) => (
-                          <Link key={nested.label} href={nested.href} onClick={() => setOpen(false)} className="block py-1 pl-3 text-sm text-muted">
-                            {nested.label}
-                          </Link>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            ))}
+            <MobileNav items={nav} onNavigate={() => setOpen(false)} />
           </div>
         </div>
       ) : null}

@@ -10,6 +10,8 @@ import type { AdminAccount } from "@/lib/admins";
 const links = [
   { href: "/admin", label: "Тойм", exact: true },
   { href: "/admin/articles", label: "Мэдээлэл", exact: false },
+  { href: "/admin/menus", label: "Цэс", exact: false },
+  { href: "/admin/categories", label: "Ангилал", exact: false },
   { href: "/admin/users", label: "Хэрэглэгч", exact: false },
 ];
 
